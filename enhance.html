@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geetha Mart - Fresh Fruits & Vegetables</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        /* --- Login Page Styles --- */
+        #login-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-card h1 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .login-card p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            border-color: #2e7d32;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #1b5e20;
+        }
+
+        /* --- Home Page Styles --- */
+        #home-section {
+            display: none;
+        }
+
+        header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area h2 {
+            font-size: 24px;
+        }
+
+        .search-bar input {
+            padding: 8px 15px;
+            width: 300px;
+            border: none;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-toggle-btn {
+            background: #1b5e20;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .cart-toggle-btn:hover {
+            background: #144517;
+        }
+
+        .logout-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #b71c1c;
+        }
+
+        .main-layout {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .product-container {
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #222;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .current-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .original-price {
+            font-size: 13px;
+            color: #888;
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            background: #ffebee;
+            color: #c62828;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+
+        .product-qty-control {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .product-qty-control input {
+            width: 50px;
+            padding: 4px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .cart-btn, .buy-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .cart-btn {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .cart-btn:hover {
+            background-color: #f57c00;
+        }
+
+        .buy-btn {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        .buy-btn:hover {
+            background-color: #1b5e20;
+        }
+
+        /* --- Cart Sidebar Layout --- */
+        .cart-sidebar {
+            width: 350px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+
+        .cart-items-list {
+            max-height: 250px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .cart-total {
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .checkout-all-btn {
+            width: 100%;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .checkout-all-btn:hover {
+            background: #1b5e20;
+        }
+
+        /* --- Modal Backdrop for Checkout Form --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 15px;
+            color: #2e7d32;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 20px;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close-modal:hover {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN SECTION -->
+    <div id="login-section">
+        <div class="login-card">
+            <h1>Geetha Mart</h1>
+            <p>Fresh Vegetables & Fruits Delivery</p>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username (e.g., geetha)" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password (e.g., 1234)" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- HOME SECTION -->
+    <div id="home-section">
+        <header>
+            <div class="logo-area">
+                <h2>Geetha Mart 🍎🥦</h2>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search vegetables or fruits..." onkeyup="filterProducts()">
+            </div>
+            <div class="user-actions">
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Product Grid Area -->
+            <div class="product-container">
+                <h3 class="section-title">Fresh Produce Catalog</h3>
+                <div class="product-grid" id="productGrid">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Cart Sidebar Area -->
+            <div class="cart-sidebar">
+                <h3 class="section-title" style="margin-top:0;">Your Shopping Cart</h3>
+                <div class="cart-items-list" id="cartItemsList">
+                    <p style="color: #777; font-size: 14px;">Your cart is empty.</p>
+                </div>
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotalPrice">₹0</span>
+                </div>
+                <button class="checkout-all-btn" onclick="openCheckoutModalForCart()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL FORM -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckoutModal()">&times;</span>
+            <h3>Checkout Details</h3>
+            <form id="checkoutForm" onsubmit="submitOrder(event)">
+                <div class="input-group">
+                    <label for="custName">Full Name</label>
+                    <input type="text" id="custName" placeholder="Enter your name" required>
+                </div>
+                <div class="input-group">
+                    <label for="custPhone">Phone Number</label>
+                    <input type="tel" id="custPhone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="input-group">
+                    <label for="custAddress">Delivery Address</label>
+                    <textarea id="custAddress" rows="3" placeholder="Enter your house no, street, city..." required></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="payMethod">Payment Method</label>
+                    <select id="payMethod" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+                        <option value="UPI / Google Pay / PhonePe">UPI / Google Pay / PhonePe</option>
+                        <option value="Credit / Debit Card">Credit / Debit Card</option>
+                    </select>
+                </div>
+                <button type="submit" class="login-btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Fresh Organic Tomatoes", category: "Vegetable", price: 30, originalPrice: 40, discount: "25% OFF", image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "Fresh Cavendish Bananas", category: "Fruit", price: 50, originalPrice: 60, discount: "16% OFF", image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "Crisp Green Apples", category: "Fruit", price: 120, originalPrice: 150, discount: "20% OFF", image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, name: "Fresh Potatoes", category: "Vegetable", price: 25, originalPrice: 35, discount: "28% OFF", image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, name: "Juicy Valencia Oranges", category: "Fruit", price: 90, originalPrice: 110, discount: "18% OFF", image: "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, name: "Fresh Red Onions", category: "Vegetable", price: 35, originalPrice: 45, discount: "22% OFF", image: "https://images.unsplash.com/photo-1618512497248-8d06d4822557?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        let cart = [];
+        let currentCheckoutContext = null; // Keeps track of whether it's 'cart' or a direct 'buyNow' item
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if(user.trim() !== "" && pass.trim() !== "") {
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('home-section').style.display = 'block';
+                loadProducts(products);
+            } else {
+                alert("Please enter valid credentials.");
+            }
+        }
+
+        function handleLogout() {
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('login-section').style.display = 'flex';
+            document.getElementById('loginForm').reset();
+            cart = [];
+            updateCartUI();
+        }
+
+        function loadProducts(items) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = "";
+
+            if (items.length === 0) {
+                grid.innerHTML = "<p style='grid-column: 1/-1; text-align:center; color:#777;'>No products found matching your search.</p>";
+                return;
+            }
+
+            items.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-img">
+                    <div class="product-details">
+                        <div>
+                            <div class="product-title">${product.name}</div>
+                            <span class="discount-badge">${product.discount}</span>
+                            <div class="price-container">
+                                <span class="current-price">₹${product.price}</span>
+                                <span class="original-price">₹${product.originalPrice}</span>
+                            </div>
+                            <div class="product-qty-control">
+                                <label for="qty-${product.id}">Qty:</label>
+                                <input type="number" id="qty-${product.id}" value="1" min="1" max="50">
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <button class="cart-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                            <button class="buy-btn" onclick="buyNow(${product.id})">Buy Now</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query)
+            );
+            loadProducts(filtered);
+        }
+
+        // Add to Cart Logic
+        function addToCart(productId) {
+            const qty = parseInt(document.getElementById(`qty-${productId}`).value);
+            const product = products.find(p => p.id === productId);
+            
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += qty;
+            } else {
+                cart.push({ ...product, qty: qty });
+            }
+            updateCartUI();
+            alert(`Added ${qty} unit(s) of ${product.name} to cart.`);
+        }
+
+        function updateCartUI() {
+            const listEl = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotalPrice');
+
+            if (cart.length === 0) {
+                listEl.innerHTML = `<p style="color: #777; font-size: 14px;">Your cart is empty.</p>`;
+                totalEl.innerText = `₹0`;
+                return;
+            }
+
+            listEl.innerHTML = "";
+            let grandTotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                grandTotal += itemTotal;
+                listEl.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name} (x${item.qty})</span>
+                        <span>₹${itemTotal}</span>
+                    </div>
+                `;
+            });
+
+            totalEl.innerText = `₹${grandTotal}`;
+        }
+
+        // Buy Now Logic (Direct Single Product checkout)
+        function buyNow(productId) {
+            const qty = parseInt(document.getElementById(`qty-${productId}`).value);
+            const product = products.find(p => p.id === productId);
+            
+            currentCheckoutContext = {
+                type: 'single',
+                items: [{ ...product, qty: qty }],
+                total: product.price * qty
+            };
+
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+
+        // Proceed to Checkout from Cart sidebar
+        function openCheckoutModalForCart() {
+            if (cart.length === 0) {
+                alert("Your cart is empty! Add items before checking out.");
+                return;
+            }
+
+            let grandTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            currentCheckoutContext = {
+                type: 'cart',
+                items: [...cart],
+                total: grandTotal
+            };
+
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        // Submit Final Order Details
+        function submitOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const address = document.getElementById('custAddress').value;
+            const payment = document.getElementById('payMethod').value;
+
+            let summaryText = currentCheckoutContext.items.map(i => `- ${i.name} (Qty: ${i.qty})`).join('\n');
+
+            alert(`🎉 Order Placed Successfully!\n\n-- Delivery Details --\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nPayment Method: ${payment}\n\n-- Ordered Items --\n${summaryText}\n\nTotal Amount: ₹${currentCheckoutContext.total}\n\nThank you for shopping with Geetha Mart!`);
+
+            // Clean up state
+            if (currentCheckoutContext.type === 'cart') {
+                cart = [];
+                updateCartUI();
+            }
+
+            document.getElementById('checkoutForm').reset();
+            closeCheckoutModal();
+        }
+    </script>
+</body>
+</html>
